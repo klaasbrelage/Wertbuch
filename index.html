@@ -1,354 +1,65 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8">
-<title>Wertbuch</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Wertbuch: Historie, Wartung, Ersatzteile und Wert deiner Dinge dokumentieren. Die Daten bleiben auf deinem Gerät.">
+<title>Wertbuch: Historie, Wartung und Wert deiner Dinge</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Wertbuch dokumentiert Historie, Wartung, Ersatzteile und Belege deiner Fahrzeuge, Geräte und Sammlungen und schätzt den Wert. Kostenlos, ohne Konto, Daten bleiben auf deinem Gerät.">
 <meta name="theme-color" content="#0f172a">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Wertbuch">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="app/icon-192.png">
+<link rel="apple-touch-icon" href="app/apple-touch-icon.png">
 <style>
 *{box-sizing:border-box}
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#eef0f6;--cd:#fff;--tx:#12141c;--mu:#586075;--bd:#d9dce8;--in:#f6f7fb;color-scheme:light}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0f16;--cd:#171a25;--tx:#eef0f7;--mu:#9ba3b8;--bd:#2b3041;--in:#0f121b;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0d0f16;--cd:#171a25;--tx:#eef0f7;--mu:#9ba3b8;--bd:#2b3041;--in:#0f121b;color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.w{max-width:920px;margin:0 auto;padding:16px;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
-h1{font-size:28px;margin:0;letter-spacing:-.5px}h2{font-size:18px;margin:18px 0 8px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
-.mu{color:var(--mu);font-size:13px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
-.s{border-radius:14px;padding:12px 14px;color:#fff}.s b{display:block;font-size:21px}.s span{font-size:12px;opacity:.92}
-.s1{background:#4f46e5}.s2{background:#0d9488}.s3{background:#db2777}.s4{background:#ea580c}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.chip{border:2px solid var(--c);color:var(--c);background:transparent;border-radius:99px;padding:6px 12px;font:inherit;font-weight:700;cursor:pointer}
-.chip.on{background:var(--c);color:#fff}
-.card{background:var(--cd);border:1px solid var(--bd);border-left:9px solid var(--c);border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:center;cursor:pointer;margin-bottom:10px}
-.ic{width:46px;height:46px;border-radius:12px;background:var(--c);display:grid;place-items:center;font-size:23px;flex:none}
-.grow{flex:1;min-width:0}.grow b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.r{text-align:right;flex:none}
-.badge{display:inline-block;border-radius:99px;padding:2px 9px;font-size:12px;font-weight:700;color:#fff;white-space:nowrap}
-.b-ok{background:#15803d}.b-soon{background:#f59e0b;color:#1c1300}.b-over{background:#dc2626}.b-na{background:#64748b}
-.alert{background:#dc2626;color:#fff;border-radius:12px;padding:10px 14px;font-weight:700;margin-bottom:14px}
-.hero{background:var(--c);color:#fff;border-radius:16px;padding:16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-.hero .ic{background:rgba(255,255,255,.25)}
-.tabs{display:flex;gap:6px;margin:14px 0 10px;overflow-x:auto}
-.tab{flex:none;border:0;border-bottom:4px solid var(--bd);background:transparent;color:var(--tx);font:inherit;font-weight:700;padding:8px 12px;cursor:pointer}
-.tab.on{border-color:var(--c);color:var(--c)}
-.box{background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:14px}
-.fr{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:10px}
-label{font-size:12px;color:var(--mu);display:block;margin-bottom:2px}
-input,select,textarea{width:100%;padding:9px;border-radius:10px;border:1px solid var(--bd);background:var(--in);color:var(--tx);font:inherit}
-.btn{background:var(--c,#4f46e5);color:#fff;border:0;border-radius:10px;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer}
-.btn.g{background:transparent;color:inherit;border:1px solid currentColor}.btn.d{background:#dc2626}.btn.sm{padding:5px 10px;font-size:13px}
-.row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--bd)}
-.row:last-child{border:0}
-.big{font-size:36px;font-weight:800;color:var(--c)}
-.bar{height:12px;border-radius:99px;background:var(--bd);position:relative;margin:10px 0}.bar i{position:absolute;top:0;bottom:0;border-radius:99px;background:var(--c)}
-.empty{text-align:center;padding:30px 10px}
-.ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.th{border:1px solid var(--bd);border-radius:12px;overflow:hidden;background:var(--cd)}
-.th img{width:100%;height:120px;object-fit:cover;display:block;background:var(--in);cursor:pointer}
-.ov{position:fixed;inset:0;background:rgba(0,0,0,.88);display:grid;place-items:center;z-index:9;padding:12px;cursor:pointer}
-.ov img{max-width:100%;max-height:100%;object-fit:contain}
-body.calm .s1,body.calm .s2,body.calm .s3,body.calm .s4{background:var(--cd);color:var(--tx);border:1px solid var(--bd)}
-body.calm .s span{opacity:1;color:var(--mu)}
-body.calm .hero{background:var(--cd);color:var(--tx);border:1px solid var(--bd);border-left:9px solid var(--c)}
-body.calm .hero .ic{background:var(--c)}
-body.calm .chip{border-color:var(--bd);color:var(--tx)}
-body.calm .chip.on{background:var(--c);border-color:var(--c);color:#fff}
-body.calm .btn:not(.g):not(.d){background:var(--tx);color:var(--bg)}
-body.calm .big{color:var(--tx)}
-.thr{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
-.thr img{width:44px;height:44px;object-fit:cover;border-radius:8px;border:1px solid var(--bd);cursor:pointer;background:var(--in)}
-.tbw{overflow-x:auto}
-.tb{width:100%;border-collapse:collapse;font-size:13px}
-.tb th,.tb td{padding:8px 6px;border-bottom:1px solid var(--bd);text-align:right;white-space:nowrap}
-.tb th:first-child,.tb td:first-child{text-align:left;white-space:normal;min-width:150px}
-.ft{text-align:center;margin:26px 0 10px}.ft a{color:var(--mu);margin:0 8px;font-size:13px}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
-@media(max-width:700px){input,select,textarea{font-size:16px}.btn{min-height:38px}h1{font-size:24px}}
-</style>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" crossorigin="anonymous"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js" crossorigin="anonymous"></script>
-</head><body><div class="w" id="app"></div>
-<script>
-const CATS={fahrzeug:{n:'Fahrzeuge',c:'#e11d48',i:'🚗',r:.15,u:'km',ue:15000},maschine:{n:'Maschinen',c:'#ea580c',i:'⚙️',r:.10,u:'Std.',ue:400},haushalt:{n:'Haushalt',c:'#0284c7',i:'🏠',r:.12},elektronik:{n:'Elektronik',c:'#7c3aed',i:'💻',r:.25},werkzeug:{n:'Werkzeug',c:'#ca8a04',i:'🔧',r:.08},garten:{n:'Garten',c:'#15803d',i:'🌿',r:.10},sonstiges:{n:'Sonstiges',c:'#db2777',i:'📦',r:.10}};
-const COND=[{n:'Neuwertig',f:1.1},{n:'Sehr gut',f:1},{n:'Gut',f:.9},{n:'Gebraucht',f:.75},{n:'Stark abgenutzt',f:.5}];
-const $=s=>document.querySelector(s),KEY='wartungsbuch-v1';
-const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let S={items:[]},view=null,tab='hist',filt='alle',edit=null,arm=false,q='',sort='val',msg='',saveErr=false,pv=null,calm=true,hz=5,cm=false,cmp=false,ec=null,syInfo=false;
-try{const l=localStorage.getItem('wertbuch-look');if(l)calm=l==='calm'}catch(e){}
-try{const r=localStorage.getItem(KEY);if(r)S=JSON.parse(r)}catch(e){}
-if(!S||!Array.isArray(S.items))S={items:[]};
-function applyCats(){if(S.cats)for(const k in S.cats)CATS[k]={...(CATS[k]||{}),...S.cats[k]}}
-applyCats();
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));saveErr=false}catch(e){saveErr=true}};
-try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
-const uid=()=>Math.random().toString(36).slice(2,9),today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-const eur=n=>(n||0).toLocaleString('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:0});
-const dt=d=>d?new Date(d).toLocaleDateString('de-DE',{timeZone:'UTC'}):'–';
-const due=m=>{const x=new Date(m.last);x.setUTCMonth(x.getUTCMonth()+m.months);return x.toISOString().slice(0,10)};
-const dd=m=>Math.round((new Date(due(m))-new Date(today()))/864e5);
-const cur=()=>S.items.find(i=>i.id===view);
-const fc=i=>i.hist.reduce((s,h)=>s+h.cost,0)+i.parts.reduce((s,p)=>s+p.price*p.qty,0);
-const opt=(a,sel)=>a.map(([v,l])=>`<option value="${v}"${v==sel?' selected':''}>${l}</option>`).join('');
-const badge=(n,m)=>n<0?`<span class="badge b-over">${-n} Tg. überfällig</span>`:n<=30?`<span class="badge b-soon">in ${n} Tg. fällig</span>`:`<span class="badge b-ok">fällig ${dt(due(m))}</span>`;
-function val(it){const c=CATS[it.cat],yrs=Math.max(0,(new Date(today())-new Date(it.date))/31557600000);
- const base=Math.max(it.price*Math.pow(1-c.r,yrs),it.price*.08),cf=COND[it.cond].f;
- const od=it.maint.filter(m=>dd(m)<0).length,mf=1-Math.min(.3,od*.1),hf=1+Math.min(.08,(it.hist.length+(it.files||[]).length)*.01);
- const un=it.uu||(c.u==='Std.'?'h':'km'),ex=un==='km'?15000:(c.ue||400);let uf=1;if(it.usage>0&&yrs>.25)uf=Math.max(.8,Math.min(1.1,1-(it.usage/(ex*yrs)-1)*.15));
- const pp=it.parts.filter(p=>new Date(today())-new Date(p.date)<63115200000).reduce((s,p)=>s+p.price*p.qty,0)*.25;
- const v=Math.min(Math.max(0,base*cf*mf*hf*uf+pp),it.price*(c.r<0?6:1.1));
- const rows=[[`${c.r<0?'Wertsteigerung ('+Math.round(-c.r*100):'Abschreibung ('+Math.round(c.r*100)} % p. a., ${yrs.toFixed(1).replace('.',',')} Jahre)`,eur(base)],[`Zustand: ${COND[it.cond].n}`,'× '+cf.toFixed(2)],[`Wartungsstand (${od} überfällig)`,'× '+mf.toFixed(2)],[`Dokumentation (${it.hist.length} Einträge, ${(it.files||[]).length} Belege/Fotos)`,'× '+hf.toFixed(2)]];
- if(it.usage>0||c.u)rows.push([`Nutzung${it.usage>0?' ('+it.usage.toLocaleString('de-DE')+' '+(un==='km'?'km':'Std.')+')':' (nicht angegeben)'}`,'× '+uf.toFixed(2)]);
- rows.push(['Neue Ersatzteile (letzte 2 Jahre, 25 %)','+ '+eur(pp)]);
- return{v,lo:v*.88,hi:v*1.12,rows}}
-function fList(){
- const nx=i=>i.maint.length?Math.min(...i.maint.map(dd)):9999,ql=q.trim().toLowerCase();
- let L=(filt==='alle'?S.items:S.items.filter(i=>i.cat===filt)).filter(i=>(i.name+' '+i.notes).toLowerCase().includes(ql));
- L=L.slice().sort(sort==='due'?(a,b)=>nx(a)-nx(b):sort==='val'?(a,b)=>val(b).v-val(a).v:(a,b)=>a.name.localeCompare(b.name,'de'));
- const sum=f=>L.reduce((s,i)=>s+f(i),0);
- const over=S.items.reduce((s,i)=>s+i.maint.filter(m=>dd(m)<0).length,0);
- const dueL=[];S.items.forEach(i=>i.maint.forEach(m=>{const n=dd(m);if(n<=30)dueL.push({i,m,n})}));S.items.forEach(i=>(i.docs||[]).forEach(d=>{const n=Math.round((new Date(d.until)-new Date(today()))/864e5);if(n<=30)dueL.push({i,m:{title:d.title},n,t:'fix'})}));dueL.sort((a,b)=>a.n-b.n);
- const chips=`<button class="chip${filt==='alle'?' on':''}" style="--c:#4f46e5" data-a="filt" data-f="alle">Alle (${S.items.length})</button>`+Object.entries(CATS).map(([k,c])=>`<button class="chip${filt===k?' on':''}" style="--c:${c.c}" data-a="filt" data-f="${k}">${c.i} ${c.n} (${S.items.filter(i=>i.cat===k).length})</button>`).join('');
- const cards=L.map(i=>{const c=CATS[i.cat],n=i.maint.length?Math.min(...i.maint.map(dd)):null,nm=i.maint.length?i.maint.slice().sort((a,b)=>dd(a)-dd(b))[0]:null;
-  return`<div class="card" style="--c:${c.c}" role="button" tabindex="0" data-a="go" data-id="${i.id}"><div class="ic">${c.i}</div><div class="grow"><b>${E(i.name)}</b><span class="mu">${c.n} · seit ${dt(i.date)}</span></div><div class="r"><b>≈ ${eur(val(i).v)}</b><div class="mu">Kauf ${eur(i.price)} · Werterhalt ${i.price?Math.round(val(i).v/i.price*100):0} %</div>${nm&&n<=30?badge(n,nm):''}</div></div>`}).join('');
- return`<div class="top"><div><div style="display:flex;align-items:center;gap:12px">${LOGO}<h1>Wertbuch</h1></div><div class="mu">Historie, Wartung, Ersatzteile und Wert auf einen Blick</div></div><button class="btn" data-a="new">+ Neues Objekt</button></div>
- 
- <div class="stats"><div class="s s1"><b>${L.length}</b><span>Objekte</span></div><div class="s s2"><b>${eur(sum(i=>i.price))}</b><span>Anschaffungskosten</span></div><div class="s s3"><b>${eur(sum(i=>fc(i)))}</b><span>Wartung und Ersatzteile</span></div><div class="s s4"><b>≈ ${eur(sum(i=>val(i).v))}</b><span>Geschätzter Marktwert</span></div></div>
- ${bkBox()}${S.items.length?fPortfolio(L):''}<div class="chips">${chips}</div>${S.items.length?`<div class="fr"><div><input id="q" type="search" placeholder="Suchen …" value="${E(q)}" aria-label="Suchen"></div><div><select id="so" aria-label="Sortieren">${opt([['due','Nächste Wartung zuerst'],['val','Höchster Wert zuerst'],['name','Name A–Z']],sort)}</select></div></div>`:''}
- ${cards||(S.items.length?`<div class="box empty mu">Keine Treffer. Ändere Suche oder Kategorie.</div>`:`<div class="box empty"><p><b>Noch nichts erfasst.</b><br><span class="mu">Lege dein erstes Objekt an, zum Beispiel ein Auto, eine Maschine oder ein Gerät.</span></p><button class="btn" data-a="new">+ Neues Objekt</button> <button class="btn g" data-a="demo">Beispieldaten laden</button></div>`)}
- ${dueL.length?`<details class="box" style="margin-top:14px"><summary style="cursor:pointer"><b>Wartungen und Fristen im Blick</b> <span class="mu">${over?over+' überfällig, ':''}${dueL.length} fällig bis in 30 Tagen</span></summary>${dueL.map(x=>`<div class="row" style="cursor:pointer" role="button" tabindex="0" data-a="go" data-t="${x.t||'maint'}" data-id="${x.i.id}"><span>${CATS[x.i.cat].i} ${E(x.i.name)}: ${E(x.m.title)}</span>${badge(x.n,x.m)}</div>`).join('')}</details>`:''}
- <div style="text-align:center;margin:18px 0">${S.items.length?`<button class="btn g sm" data-a="exp">⬇ Sicherung speichern</button> <button class="btn g sm" data-a="look">Ansicht: ${calm?'ruhig':'farbig'}</button> <button class="btn g sm" data-a="cmp">Objekte vergleichen</button> <button class="btn g sm" data-a="invpdf">PDF-Inventarliste</button> <button class="btn g sm" data-a="csv">📄 Als Tabelle (CSV)</button> `:''}${S.items.some(i=>i.demo)?'<button class="btn g sm" data-a="nodemo">Beispiele entfernen</button> ':'<button class="btn g sm" data-a="demo">Beispiele laden</button> '}<button class="btn g sm" data-a="cats">Kategorien verwalten</button> <button class="btn g sm" data-a="imp">⬆ Sicherung laden</button><input id="fi" type="file" accept=".json,application/json" hidden></div>${saveErr?'<div class="alert">Speichern im Browser ist nicht möglich. Bitte sichere deine Daten über „Sicherung speichern“.</div>':''}${msg?`<p class="mu" style="text-align:center">${E(msg)}</p>`:''}`}
-function fForm(){const i=edit==='new'?{name:'',cat:'fahrzeug',date:today(),price:'',cond:2,usage:'',notes:''}:S.items.find(x=>x.id===edit);
- return`<div class="top"><h1>${edit==='new'?'Neues Objekt':'Objekt bearbeiten'}</h1></div><div class="box"><div class="fr"><div><label>Name</label><input id="n" value="${E(i.name)}" placeholder="z. B. VW Golf, Rasenmäher"></div><div><label>Kategorie</label><select id="c">${opt(Object.entries(CATS).map(([k,c])=>[k,c.i+' '+c.n]),i.cat)}</select></div><div><label>Anschaffungsdatum</label><input id="d" type="date" value="${i.date}"></div><div><label>Anschaffungspreis (€)</label><input id="p" type="number" min="0" value="${i.price}"></div><div><label>Zustand</label><select id="z">${opt(COND.map((c,k)=>[k,c.n]),i.cond)}</select></div><div><label>Laufleistung oder Betriebsstunden</label><input id="u" type="number" min="0" value="${i.usage}" placeholder="optional"></div><div><label>Einheit</label><select id="uu">${opt([['km','Kilometer (km)'],['h','Betriebsstunden (Std.)']],i.uu||(CATS[i.cat].u==='Std.'?'h':'km'))}</select></div></div><label>Notizen</label><textarea id="t" rows="2">${E(i.notes)}</textarea><div class="fr" style="margin-top:10px"><div><label>Preisvorstellung für den Verkauf (€, optional)</label><input id="ask" type="number" min="0" value="${i.ask||''}"></div><div><label>Kontakt für die Verkaufsmappe (optional)</label><input id="ct" value="${E(i.ct||'')}" placeholder="Name, Telefon oder E-Mail"></div></div><label>Beschreibung für die Verkaufsmappe (optional)</label><textarea id="ds" rows="3" placeholder="Ausstattung, Besonderheiten, Grund des Verkaufs">${E(i.desc||'')}</textarea><p id="err" class="mu"></p><button class="btn" data-a="saveitem">Speichern</button> <button class="btn g" data-a="cancel">Abbrechen</button></div>`}
-function fDet(){const it=cur(),c=CATS[it.cat],f=fc(it),V=val(it);
- const T=[['hist','📜 Historie',it.hist.length],['maint','⏰ Wartung',it.maint.length],['parts','🔩 Ersatzteile',it.parts.length],['val','💶 Wert','']];
- T.splice(3,0,['files','📎 Fotos und Belege',(it.files||[]).length]);T.splice(4,0,['fix','⏳ Fristen und Kosten',(it.docs||[]).length+(it.rec||[]).length]);const tabs=T.map(([k,l,n])=>`<button class="tab${tab===k?' on':''}" data-a="tab" data-t="${k}">${l}${n!==''?' ('+n+')':''}</button>`).join('');
- let body='';
- if(tab==='hist')body=`<div class="box"><div class="fr"><div><label>Datum</label><input id="f1" type="date" value="${today()}"></div><div><label>Ereignis</label><input id="f2" placeholder="z. B. Inspektion, Reparatur"></div><div><label>Kosten (€)</label><input id="f3" type="number" min="0" placeholder="0"></div><div><label>Rechnung oder Foto (optional)</label><input id="fa" type="file" accept="image/*" multiple></div></div><button class="btn" data-a="add" data-k="hist">+ Eintrag hinzufügen</button></div><div class="box" style="margin-top:10px">${it.hist.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(h=>`<div class="row"><div><b>${E(h.title)}</b><div class="mu">${dt(h.date)}</div>${atts(it,h.id)}</div><div>${h.cost?eur(h.cost):''} ${attBtn('hist',h.id)} <button class="btn g sm" data-a="rm" data-k="hist" data-id="${h.id}" aria-label="Löschen">✕</button></div></div>`).join('')||'<span class="mu">Noch keine Einträge.</span>'}</div>`;
- if(tab==='maint')body=`<div class="box"><div class="fr"><div><label>Wartungsaufgabe</label><input id="f1" placeholder="z. B. Ölwechsel"></div><div><label>Intervall (Monate)</label><input id="f2" type="number" min="1" value="12"></div><div><label>Zuletzt durchgeführt</label><input id="f3" type="date" value="${today()}"></div></div><button class="btn" data-a="add" data-k="maint">+ Wartung anlegen</button></div><div class="box" style="margin-top:10px">${it.maint.slice().sort((a,b)=>dd(a)-dd(b)).map(m=>`<div class="row"><div><b>${E(m.title)}</b><div class="mu">alle ${m.months} Monate · zuletzt ${dt(m.last)}</div>${badge(dd(m),m)}</div><div><input id="dc${m.id}" type="number" min="0" placeholder="Kosten €" aria-label="Kosten in Euro" style="width:90px;padding:5px"> <input id="da${m.id}" type="file" accept="image/*" multiple aria-label="Rechnung anhängen" title="Rechnung oder Foto zur Wartung anhängen" style="width:130px;padding:3px;font-size:11px"> <button class="btn sm" data-a="done" data-id="${m.id}">✔ Erledigt</button> <button class="btn g sm" data-a="rm" data-k="maint" data-id="${m.id}" aria-label="Löschen">✕</button></div></div>`).join('')||'<span class="mu">Noch kein Wartungsplan.</span>'}</div>`;
- if(tab==='parts')body=`<div class="box"><div class="fr"><div><label>Datum</label><input id="f1" type="date" value="${today()}"></div><div><label>Ersatzteil</label><input id="f2" placeholder="z. B. Bremsbeläge"></div><div><label>Teilenummer</label><input id="f3"></div><div><label>Menge</label><input id="f4" type="number" min="1" value="1"></div><div><label>Preis pro Stück (€)</label><input id="f5" type="number" min="0" step="0.01"></div><div><label>Rechnung oder Foto (optional)</label><input id="fa" type="file" accept="image/*" multiple></div></div><button class="btn" data-a="add" data-k="parts">+ Ersatzteil erfassen</button></div><div class="box" style="margin-top:10px">${it.parts.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(p=>`<div class="row"><div><b>${p.qty}× ${E(p.name)}</b><div class="mu">${dt(p.date)}${p.nr?' · Nr. '+E(p.nr):''}</div>${atts(it,p.id)}</div><div>${eur(p.price*p.qty)} ${attBtn('parts',p.id)} <button class="btn g sm" data-a="rm" data-k="parts" data-id="${p.id}" aria-label="Löschen">✕</button></div></div>`).join('')||'<span class="mu">Noch keine Ersatzteile.</span>'}</div>`;
- if(tab==='fix'){const D=(it.docs||[]).slice().sort((a,b)=>a.until.localeCompare(b.until)),R=it.rec||[];body=`<div class="box"><b>Fristen</b> <span class="mu">Garantie, Versicherung, Zulassung, TÜV</span><div class="fr" style="margin-top:8px"><div><label>Bezeichnung</label><input id="d1" placeholder="z. B. Garantie"></div><div><label>Gültig bis</label><input id="d2" type="date"></div></div><button class="btn" data-a="add" data-k="docs">+ Frist anlegen</button>${D.map(d=>{const n=Math.round((new Date(d.until)-new Date(today()))/864e5);return`<div class="row"><div><b>${E(d.title)}</b><div class="mu">gültig bis ${dt(d.until)}</div></div><div>${n<0?`<span class="badge b-over">${-n} Tg. abgelaufen</span>`:n<=30?`<span class="badge b-soon">noch ${n} Tg.</span>`:'<span class="badge b-ok">gültig</span>'} <button class="btn g sm" data-a="rm" data-k="docs" data-id="${d.id}" aria-label="Löschen">✕</button></div></div>`}).join('')}</div><div class="box" style="margin-top:10px"><b>Laufende Kosten</b> <span class="mu">Versicherung, Steuer, Stellplatz, Garage</span><div class="fr" style="margin-top:8px"><div><label>Bezeichnung</label><input id="r1" placeholder="z. B. Versicherung"></div><div><label>Betrag (€)</label><input id="r2" type="number" min="0" step="0.01"></div><div><label>Zeitraum</label><select id="r3"><option value="Jahr">pro Jahr</option><option value="Monat">pro Monat</option></select></div></div><button class="btn" data-a="add" data-k="rec">+ Kosten anlegen</button>${R.map(r=>`<div class="row"><div><b>${E(r.title)}</b><div class="mu">${eur(r.amount)} pro ${r.per}</div></div><div>${eur(r.amount*(r.per==='Monat'?12:1))} pro Jahr <button class="btn g sm" data-a="rm" data-k="rec" data-id="${r.id}" aria-label="Löschen">✕</button></div></div>`).join('')}${R.length?`<p><b>Zusammen: ${eur(recYear(it))} pro Jahr</b></p>`:''}</div>`}
- if(tab==='files'){const FL=it.files||[];body=`<div class="box"><div class="fr"><div><label>Art</label><select id="fk"><option value="foto">Foto</option><option value="beleg">Beleg oder Rechnung</option></select></div><div><label>Notiz (optional)</label><input id="fn" placeholder="z. B. Rechnung Werkstatt"></div></div><label>Bilder auswählen oder aufnehmen</label><input id="ff" type="file" accept="image/*" multiple><p class="mu">Möglich sind Bilddateien: Foto, Scan oder Screenshot eines Belegs. Sie werden verkleinert und nur auf diesem Gerät gespeichert. Im PDF erscheinen sie am Ende.</p></div><div class="box" style="margin-top:10px">${FL.length?`<div class="ph">${FL.map(x=>`<div class="th"><img data-fid="${E(x.id)}" data-a="pv" data-id="${E(x.id)}" alt="${E(x.name)}"><div style="padding:8px"><span class="badge ${x.kind==='beleg'?'b-soon':'b-ok'}">${x.kind==='beleg'?'Beleg':'Foto'}</span><div class="mu">${dt(x.date)}${x.note?' · '+E(x.note):''}${x.ref?' · zu: '+E(refTitle(it,x.ref)||'Eintrag'):''}</div><button class="btn g sm" data-a="rm" data-k="files" data-id="${E(x.id)}" aria-label="Löschen">✕</button></div></div>`).join('')}</div>`:'<span class="mu">Noch keine Fotos oder Belege.</span>'}</div>`}
- if(tab==='val'){const mx=Math.max(it.price,V.hi)||1;body=`<div class="box" style="--c:${c.c}"><div class="mu">Geschätzter Marktwert heute</div><div class="big">≈ ${eur(V.v)}</div><div class="mu">Spanne ${eur(V.lo)} bis ${eur(V.hi)} · Anschaffung ${eur(it.price)}</div><div class="mu">Tatsächliche Kosten pro Jahr (Wertverlust, Wartung, Teile und laufende Kosten): ≈ ${eur((it.price+f-V.v)/Math.max(.25,(new Date(today())-new Date(it.date))/31557600000)+recYear(it))}</div><div class="bar"><i style="left:${V.lo/mx*100}%;width:${(V.hi-V.lo)/mx*100}%"></i></div>${fProj(it)}<h2>So kommt die Schätzung zustande</h2>${V.rows.map(r=>`<div class="row"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}<p class="mu">Berechnet aus Kategorie, Alter, Zustand, Wartungsstand, Dokumentation, Nutzung und neuen Ersatzteilen. Das ist eine Orientierung und kein Gutachten. Vergleiche für einen Verkauf zusätzlich aktuelle Angebote.</p></div>`}
- return`<div class="top"><button class="btn g" data-a="back">← Alle Objekte</button><div><button class="btn" style="--c:#0d9488" data-a="pdf">📄 PDF erstellen (zum Drucken)</button> <label class="mu" style="margin-right:6px"><input id="vb" type="checkbox" checked style="width:auto"> mit Belegen</label><button class="btn" style="--c:#b45309" data-a="mappe">Verkaufsmappe (PDF)</button> <button class="btn g" data-a="edit">Bearbeiten</button> <button class="btn d" data-a="${arm?'del':'arm'}">${arm?'Wirklich löschen?':'Löschen'}</button></div></div>
- ${msg?`<p class="mu" role="status">${E(msg)}</p>`:''}<div class="hero" style="--c:${c.c}"><div class="ic">${c.i}</div><div class="grow"><h1>${E(it.name)}</h1><div>${c.n} · ${COND[it.cond].n} · seit ${dt(it.date)}${it.usage>0?' · '+it.usage.toLocaleString('de-DE')+' '+((it.uu||(c.u==='Std.'?'h':'km'))==='km'?'km':'Std.'):''}</div>${it.notes?`<div>${E(it.notes)}</div>`:''}</div></div>
- <div class="stats" style="margin-top:12px"><div class="s s1"><b>${eur(it.price)}</b><span>Anschaffung</span></div><div class="s s3"><b>${eur(f)}</b><span>Wartung und Teile</span></div><div class="s s2"><b>${eur(it.price+f)}</b><span>Gesamtkosten</span></div><div class="s s4"><b>≈ ${eur(V.v)}</b><span>Geschätzter Wert</span></div></div>
- <div class="tabs" style="--c:${c.c}">${tabs}</div><div style="--c:${c.c}">${body}</div>`}
-function saveBlob(name,data){const type=/\.pdf$/i.test(name)?'application/pdf':/\.json$/i.test(name)?'application/json':'text/csv;charset=utf-8';const b=new Blob([data],{type}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;a.style.display='none';document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(u)},60000)}
-async function dl(name,data){
- try{
-  const type=/\.pdf$/i.test(name)?'application/pdf':/\.json$/i.test(name)?'application/json':'text/csv';
-  const touch=window.matchMedia&&matchMedia('(pointer:coarse)').matches;
-  if(touch&&navigator.canShare&&navigator.share){try{const f=new File([data],name,{type});if(navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});return 'Datei gespeichert.'}}catch(e){if(e&&e.name==='AbortError')return 'Abgebrochen.'}}
-  saveBlob(name,data);return 'Datei gespeichert.'
- }catch(e){return 'Speichern hat nicht geklappt.'}}
-function toCsv(){const qq=v=>'"'+String(v).replace(/"/g,'""')+'"';const rows=[['Objekt','Kategorie','Kaufdatum','Anschaffungspreis','Wartung und Ersatzteile','Geschätzter Wert','Nächste Fälligkeit']];S.items.forEach(i=>{const m=i.maint.slice().sort((a,b)=>dd(a)-dd(b))[0];rows.push([i.name,CATS[i.cat].n,dt(i.date),i.price,fc(i),Math.round(val(i).v),m?dt(due(m))+' ('+m.title+')':''])});return rows.map(r=>r.map(qq).join(';')).join('\r\n')}
-let DB=null;
-function idb(){return DB||(DB=new Promise((res,rej)=>{try{const r=indexedDB.open('wertbuch',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}))}
-async function putF(id,u){const d=await idb();return new Promise((res,rej)=>{const t=d.transaction('f','readwrite');t.objectStore('f').put(u,id);t.oncomplete=res;t.onerror=()=>rej(t.error)})}
-async function getF(id){try{const d=await idb();return await new Promise((res,rej)=>{const r=d.transaction('f').objectStore('f').get(id);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}catch(e){return null}}
-async function delF(id){try{const d=await idb();d.transaction('f','readwrite').objectStore('f').delete(id)}catch(e){}}
-function shrink(file,max=1400){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);res({url:c.toDataURL('image/jpeg',.78)})};im.onerror=rej;im.src=r.result};r.onerror=rej;r.readAsDataURL(file)})}
-function loadImgs(){document.querySelectorAll('img[data-fid]').forEach(async im=>{const u=await getF(im.dataset.fid);if(u)im.src=u;else im.alt='Bild nicht gefunden'})}
-async function makePdf(it){
- const J=window.jspdf,NOLIB='Die PDF-Bibliothek konnte nicht geladen werden. Prüfe die Internetverbindung und lade die Seite neu.';
- if(!J||!J.jsPDF)return NOLIB;
- const doc=new J.jsPDF({unit:'mm',format:'a4'});if(!doc.autoTable)return NOLIB;
- const c=CATS[it.cat],V=val(it),f=fc(it),M=14,un=it.uu||(c.u==='Std.'?'h':'km');
- const rgb=h=>[1,3,5].map(k=>parseInt(h.slice(k,k+2),16)),eu=n=>(n||0).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' EUR',sx=s=>String(s).replace(/\s?€/g,' EUR');
- doc.setFillColor(...rgb(c.c));doc.rect(0,0,210,24,'F');doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(18);doc.text(doc.splitTextToSize(it.name,182)[0],M,12);doc.setFont('helvetica','normal');doc.setFontSize(10);doc.text(c.n+'  |  Wertbuch  |  Stand '+dt(today()),M,19);
- let y=32;
- const sec=t=>{if(y>255){doc.addPage();y=M+4}doc.setTextColor(20,20,20);doc.setFont('helvetica','bold');doc.setFontSize(12);doc.text(t,M,y);y+=3};
- const none=()=>{doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(90,90,90);doc.text('Keine Einträge.',M,y+4);y+=12};
- const tbl=(head,body,extra={})=>{doc.autoTable({startY:y,head:[head],body,theme:'grid',styles:{fontSize:9,cellPadding:2},headStyles:{fillColor:rgb(c.c),textColor:255},margin:{left:M,right:M},...extra});y=doc.lastAutoTable.finalY+8};
- sec('Stammdaten');
- doc.autoTable({startY:y,body:[['Kategorie',c.n],['Anschaffung',dt(it.date)],['Anschaffungspreis',eu(it.price)],['Zustand',COND[it.cond].n],['Nutzung',it.usage>0?it.usage.toLocaleString('de-DE')+' '+(un==='km'?'km':'Std.'):'nicht angegeben'],['Notizen',it.notes||'-'],['Wartung und Ersatzteile gesamt',eu(f)],['Gesamtkosten',eu(it.price+f)],['Geschätzter Marktwert','ca. '+eu(V.v)+' (Spanne '+eu(V.lo)+' bis '+eu(V.hi)+')']],theme:'grid',styles:{fontSize:9,cellPadding:2},columnStyles:{0:{fontStyle:'bold',cellWidth:62,fillColor:[238,240,246]}},margin:{left:M,right:M}});y=doc.lastAutoTable.finalY+8;
- sec('Historie');
- if(it.hist.length)tbl(['Datum','Ereignis','Kosten','Beleg'],it.hist.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(h=>[dt(h.date),h.title,h.cost?eu(h.cost):'-',nAtt(it,h.id)]),{columnStyles:{2:{halign:'right'}}});else none();
- sec('Wartungsplan');
- if(it.maint.length)tbl(['Aufgabe','Intervall','Zuletzt','Nächste Fälligkeit','Status'],it.maint.slice().sort((a,b)=>dd(a)-dd(b)).map(m=>{const n=dd(m);return[m.title,'alle '+m.months+' Monate',dt(m.last),dt(due(m)),n<0?(-n)+' Tage überfällig':'in '+n+' Tagen']}));else none();
- sec('Ersatzteile');
- if(it.parts.length){tbl(['Datum','Ersatzteil','Teilenummer','Menge','Preis/Stück','Summe','Beleg'],it.parts.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(p=>[dt(p.date),p.name,p.nr||'-',p.qty,eu(p.price),eu(p.price*p.qty),nAtt(it,p.id)]).concat([['','','','','Gesamt',eu(it.parts.reduce((s,p)=>s+p.price*p.qty,0)),'']]),{columnStyles:{3:{halign:'right'},4:{halign:'right'},5:{halign:'right'}}})}else none();
- sec('Wertermittlung (Schätzung)');
- tbl(['Faktor','Wert'],V.rows.map(r=>[sx(r[0]),sx(r[1])]),{columnStyles:{1:{halign:'right'}}});
- doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(90,90,90);doc.text('Die Schätzung ist eine Orientierung und kein Gutachten.',M,y-4);
- const FL=it.files||[];
- if(FL.length){doc.addPage();y=M+4;sec('Fotos und Belege ('+FL.length+')');y+=4;
-  for(const x of FL){const u=await getF(x.id);if(!u)continue;const p=doc.getImageProperties(u);let w=182,h=w*p.height/p.width;if(h>205){h=205;w=h*p.width/p.height}
-   if(y+h+14>285){doc.addPage();y=M+4}
-   doc.setFont('helvetica','bold');doc.setFontSize(10);doc.setTextColor(20,20,20);doc.text(doc.splitTextToSize((x.kind==='beleg'?'Beleg':'Foto')+': '+x.name+'  ('+dt(x.date)+')'+(x.note?' - '+x.note:'')+(x.ref?' - zu: '+refTitle(it,x.ref):''),182)[0],M,y+3);
-   doc.addImage(u,'JPEG',M,y+6,w,h);y+=h+14}}
- const N=doc.getNumberOfPages();for(let i=1;i<=N;i++){doc.setPage(i);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(120,120,120);doc.text('Wertbuch  |  '+doc.splitTextToSize(it.name,100)[0]+'  |  Seite '+i+' von '+N,M,290)}
- const nm=it.name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'')||'objekt';
- return dl('wertbuch-'+nm+'-'+today()+'.pdf',doc.output('arraybuffer'))}
-async function makeInv(){
- const J=window.jspdf,NOLIB='Die PDF-Bibliothek konnte nicht geladen werden. Prüfe die Internetverbindung und lade die Seite neu.';
- if(!J||!J.jsPDF)return NOLIB;
- const doc=new J.jsPDF({unit:'mm',format:'a4',orientation:'landscape'});if(!doc.autoTable)return NOLIB;
- const M=12,rgb=h=>[1,3,5].map(k=>parseInt(h.slice(k,k+2),16)),eu=n=>(n||0).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' EUR';
- const B=t=>({content:t,styles:{fontStyle:'bold',fillColor:[238,240,246]}});
- doc.setFillColor(79,70,229);doc.rect(0,0,297,22,'F');doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(18);doc.text('Wertbuch: Inventarliste',M,11);doc.setFont('helvetica','normal');doc.setFontSize(10);doc.text('Stand '+dt(today())+'  |  '+S.items.length+' Objekte',M,17.5);
- const body=[];let tp=0,tf=0,tv=0;
- Object.entries(CATS).forEach(([k,c])=>{const L=S.items.filter(i=>i.cat===k);if(!L.length)return;
-  body.push([{content:c.n+' ('+L.length+')',colSpan:7,styles:{fillColor:rgb(c.c),textColor:255,fontStyle:'bold'}}]);
-  let p=0,f=0,v=0;
-  L.forEach(i=>{const m=i.maint.slice().sort((a,b)=>dd(a)-dd(b))[0],V=val(i).v,F=fc(i);p+=i.price;f+=F;v+=V;body.push([i.name,dt(i.date),COND[i.cond].n,eu(i.price),eu(F),'ca. '+eu(V),m?dt(due(m))+' ('+m.title+')':'-'])});
-  tp+=p;tf+=f;tv+=v;body.push([B('Summe '+c.n),B(''),B(''),B(eu(p)),B(eu(f)),B('ca. '+eu(v)),B('')])});
- body.push([B('Gesamt'),B(''),B(''),B(eu(tp)),B(eu(tf)),B('ca. '+eu(tv)),B('')]);
- doc.autoTable({startY:30,head:[['Objekt','Kauf','Zustand','Anschaffung','Wartung und Teile','Geschätzter Wert','Nächste Wartung']],body,theme:'grid',styles:{fontSize:8.5,cellPadding:2},headStyles:{fillColor:[79,70,229],textColor:255},columnStyles:{3:{halign:'right'},4:{halign:'right'},5:{halign:'right'}},margin:{left:M,right:M}});
- const dueL=[];S.items.forEach(i=>i.maint.forEach(m=>{const n=dd(m);if(n<=30)dueL.push([i.name,m.title,dt(due(m)),n<0?(-n)+' Tage überfällig':'in '+n+' Tagen',n])}));dueL.sort((a,b)=>a[4]-b[4]);
- if(dueL.length){let y=doc.lastAutoTable.finalY+10;if(y>170){doc.addPage();y=M+4}doc.setTextColor(20,20,20);doc.setFont('helvetica','bold');doc.setFontSize(12);doc.text('Fällige und überfällige Wartungen',M,y);
-  doc.autoTable({startY:y+3,head:[['Objekt','Aufgabe','Fällig am','Status']],body:dueL.map(r=>r.slice(0,4)),theme:'grid',styles:{fontSize:8.5,cellPadding:2},headStyles:{fillColor:[220,38,38],textColor:255},margin:{left:M,right:M}})}
- const N=doc.getNumberOfPages();for(let i=1;i<=N;i++){doc.setPage(i);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(120,120,120);doc.text('Wertbuch  |  Inventarliste  |  Seite '+i+' von '+N,M,203)}
- return dl('wertbuch-inventar-'+today()+'.pdf',doc.output('arraybuffer'))}
-function proj(it,y,care){
- if(y===0&&care)return val(it).v;
- const c=CATS[it.cat],y0=Math.max(0,(new Date(today())-new Date(it.date))/31557600000),yrs=y0+y;
- const base=Math.max(it.price*Math.pow(1-c.r,yrs),it.price*.08),cf=COND[it.cond].f,nf=care?1:Math.max(.65,1-.07*y);
- const mf=1-Math.min(.3,(care?0:it.maint.length)*.1),hf=1+Math.min(.08,(it.hist.length+(it.files||[]).length)*.01);
- const un=it.uu||(c.u==='Std.'?'h':'km'),ex=un==='km'?15000:(c.ue||400);
- let uf=1;if(it.usage>0&&y0>.25){const u=it.usage/y0*yrs;uf=Math.max(.8,Math.min(1.1,1-(u/(ex*yrs)-1)*.15))}
- const pp=care?it.parts.filter(p=>Date.now()+y*31557600000-new Date(p.date)<63115200000).reduce((s,p)=>s+p.price*p.qty,0)*.25:0;
- return Math.min(Math.max(0,base*cf*nf*mf*hf*uf+pp),it.price*(c.r<0?6:1.1))}
-function chart(A,B,mx){const X=i=>50+i*26,Y=v=>118-v/mx*98,P=a=>a.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join('');
- return`<svg viewBox="0 0 330 140" width="100%" role="img" aria-label="Wertentwicklung über 10 Jahre"><line x1="50" y1="118" x2="310" y2="118" stroke="var(--bd)"/><line x1="50" y1="20" x2="310" y2="20" stroke="var(--bd)" stroke-dasharray="2 4"/><text x="46" y="24" font-size="9" text-anchor="end" fill="var(--mu)">${eur(mx)}</text><text x="46" y="121" font-size="9" text-anchor="end" fill="var(--mu)">0</text>${[0,5,10].map(i=>`<text x="${X(i)}" y="132" font-size="9" text-anchor="middle" fill="var(--mu)">${i===0?'heute':i+' Jahre'}</text>`).join('')}<path d="${P(B)}" fill="none" stroke="var(--mu)" stroke-width="2" stroke-dasharray="5 4"/><path d="${P(A)}" fill="none" stroke="var(--c,var(--tx))" stroke-width="3"/></svg>`}
-const LOGO='<svg width="46" height="46" viewBox="0 0 64 64" role="img" aria-label="Wertbuch Logo"><defs><linearGradient id="wbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#334155"/><stop offset="1" stop-color="#0f172a"/></linearGradient><mask id="wbm"><rect width="64" height="64" fill="#fff"/><rect x="28" y="2" width="8" height="14" fill="#000"/></mask></defs><rect width="64" height="64" rx="15" fill="url(#wbg)"/><g fill="none" stroke="#e0a81c" stroke-opacity=".9" stroke-width="5" stroke-linecap="round"><path d="M32 6v52"/><path d="M45 21c0-6-6-8-13-8s-12 3-12 9c0 7 6 8 12 10s13 3 13 10-6 10-13 10-13-3-13-9"/></g><g transform="rotate(40 32 32)"><g mask="url(#wbm)"><circle cx="32" cy="16" r="11" fill="#f8fafc"/></g><rect x="28" y="22" width="8" height="36" rx="4" fill="#f8fafc"/><rect x="28" y="40" width="8" height="8" fill="#f59e0b"/></g></svg>';
-const HZ=[[1,'1 Jahr'],[2,'2 Jahre'],[3,'3 Jahre'],[5,'5 Jahre'],[10,'10 Jahre']],YS=[0,1,2,3,4,5,6,7,8,9,10];
-const NOTE='<p class="mu">Durchgezogene Linie: mit Pflege, also Wartung, Reparaturen und Ersatzteile werden weiter ordentlich erfasst und durchgeführt. Gestrichelte Linie: ohne Pflege. Das ist eine Modellrechnung mit gleichbleibender Nutzung und ohne Marktschwankungen, keine Vorhersage.</p>';
-function fProj(it){const A=YS.map(y=>proj(it,y,true)),Bn=YS.map(y=>proj(it,y,false)),mx=Math.max(it.price,...A,...Bn,1),keep=it.price?Math.round(A[0]/it.price*100):0;
- return`<h2>Werterhalt und Entwicklung</h2><p>Heute: ${keep} % vom Kaufpreis.</p><div class="fr"><div><label>Zeitraum</label><select id="hz">${opt(HZ,hz)}</select></div></div><div class="fr"><div><div class="mu">In ${hz} ${hz===1?'Jahr':'Jahren'} mit Pflege</div><b style="font-size:22px">${eur(A[hz])}</b></div><div><div class="mu">ohne Pflege</div><b style="font-size:22px">${eur(Bn[hz])}</b></div><div><div class="mu">Pflege sichert</div><b style="font-size:22px">${eur(A[hz]-Bn[hz])}</b></div></div>${chart(A,Bn,mx)}${NOTE}`}
-function fPortfolio(L){if(!L.length)return'';const A=YS.map(y=>L.reduce((s,i)=>s+proj(i,y,true),0)),Bn=YS.map(y=>L.reduce((s,i)=>s+proj(i,y,false),0)),mx=Math.max(...A,...Bn,1);
- return`<div class="box" style="margin-bottom:14px"><b>Wo stehen deine Objekte?</b><div class="fr" style="margin-top:8px"><div><div class="mu">Heute</div><b style="font-size:20px">${eur(A[0])}</b></div><div><div class="mu">In ${hz} ${hz===1?'Jahr':'Jahren'} mit Pflege</div><b style="font-size:20px">${eur(A[hz])}</b></div><div><div class="mu">In ${hz} ${hz===1?'Jahr':'Jahren'} ohne Pflege</div><b style="font-size:20px">${eur(Bn[hz])}</b></div><div><div class="mu">Pflege sichert</div><b style="font-size:20px">${eur(A[hz]-Bn[hz])}</b></div><div><label>Zeitraum</label><select id="hz" aria-label="Zeitraum">${opt(HZ,hz)}</select></div></div>${chart(A,Bn,mx)}${NOTE}</div>`}
-const ICONS=['🎸','🎹','🥁','🎻','🖼️','🗿','🌱','🌳','📚','⌚','💍','👜','🚲','⛵','🛋️','📷','🎮','🧰','🔭','🏺'];
-const PRE=[['','Vorlage wählen …'],['15','Fahrzeug (verliert ca. 15 % pro Jahr)'],['10','Maschine, Boot (ca. 10 %)'],['25','Elektronik (ca. 25 %)'],['12','Möbel, Haushalt (ca. 12 %)'],['5','Instrumente, Qualitätswerkzeug (ca. 5 %)'],['2','Uhren, Schmuck (ca. 2 %)'],['0','Sammlerstücke, Pflanzen, Bücher (stabil)'],['-3','Kunst (gewinnt ca. 3 % pro Jahr)']];
-function bkBox(){if(!S.items.some(i=>!i.demo))return'';let bk=null;try{bk=localStorage.getItem('wertbuch-lastbk')}catch(e){}const d=bk?Math.floor((Date.now()-new Date(bk))/864e5):null;if(d!==null&&d<=30)return'';return`<div class="box" style="margin-bottom:14px"><b>Datensicherung</b> <span class="mu">${d===null?'Du hast noch keine Sicherung gespeichert.':'Die letzte Sicherung ist '+d+' Tage alt.'} Deine Daten liegen nur auf diesem Gerät.</span> <button class="btn g sm" data-a="exp">Jetzt sichern</button></div>`}
-async function makeSale(it,withDocs){
- const J=window.jspdf,NOLIB='Die PDF-Bibliothek konnte nicht geladen werden. Prüfe die Internetverbindung und lade die Seite neu.';
- if(!J||!J.jsPDF)return NOLIB;
- const doc=new J.jsPDF({unit:'mm',format:'a4'});if(!doc.autoTable)return NOLIB;
- const c=CATS[it.cat],F=fc(it),M=14,un=it.uu||(c.u==='Std.'?'h':'km'),FL=it.files||[],PH=FL.filter(x=>x.kind!=='beleg'),BE=FL.filter(x=>x.kind==='beleg');
- const rgb=h=>[1,3,5].map(k=>parseInt(h.slice(k,k+2),16)),eu=n=>(n||0).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' EUR';
- doc.setFillColor(15,23,42);doc.rect(0,0,210,28,'F');doc.setFillColor(...rgb(c.c));doc.rect(0,28,210,2.5,'F');
- doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(20);doc.text(doc.splitTextToSize(it.name,182)[0],M,14);doc.setFont('helvetica','normal');doc.setFontSize(10);doc.text(c.n+'  |  Verkaufsmappe  |  Stand '+dt(today()),M,22);
- let y=38;
- const img=async(x,w,hm)=>{const u=await getF(x.id);if(!u)return null;const p=doc.getImageProperties(u);let ww=w,hh=ww*p.height/p.width;if(hh>hm){hh=hm;ww=hh*p.width/p.height}return{u,w:ww,h:hh}};
- const sec=t=>{if(y>255){doc.addPage();y=M+4}doc.setTextColor(20,20,20);doc.setFont('helvetica','bold');doc.setFontSize(12);doc.text(t,M,y);y+=3};
- const tbl=(head,body,extra={})=>{doc.autoTable({startY:y,head:[head],body,theme:'grid',styles:{fontSize:9,cellPadding:2},headStyles:{fillColor:rgb(c.c),textColor:255},margin:{left:M,right:M},...extra});y=doc.lastAutoTable.finalY+8};
- if(PH[0]){const m=await img(PH[0],182,105);if(m){doc.addImage(m.u,'JPEG',M,y,m.w,m.h);y+=m.h+6}}
- doc.setTextColor(150,105,10);doc.setFont('helvetica','bold');doc.setFontSize(16);doc.text(it.ask>0?'Preisvorstellung: '+eu(it.ask):'Preis auf Anfrage',M,y+5);y+=11;
- doc.autoTable({startY:y,body:[['Kategorie',c.n],['Gekauft',dt(it.date)],['Zustand',COND[it.cond].n],...(it.usage>0?[['Nutzung',it.usage.toLocaleString('de-DE')+' '+(un==='km'?'km':'Std.')]]:[]),...(it.ct?[['Kontakt',it.ct]]:[])],theme:'grid',styles:{fontSize:9.5,cellPadding:2},columnStyles:{0:{fontStyle:'bold',cellWidth:42,fillColor:[238,240,246]}},margin:{left:M,right:M}});y=doc.lastAutoTable.finalY+8;
- const D=(it.desc||it.notes||'').trim();
- if(D){sec('Beschreibung');y+=3;doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(30,30,30);for(const ln of doc.splitTextToSize(D,182)){if(y>280){doc.addPage();y=M+4}doc.text(ln,M,y);y+=5}y+=5}
- if(F>0||it.hist.length||it.maint.length||it.parts.length){sec('Pflege und Reparaturen');y+=2;
-  if(F>0){doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(30,30,30);doc.text('Investiert in Wartung, Reparaturen und Ersatzteile: '+eu(F),M,y+2);y+=8}
-  if(it.hist.length){sec('Historie');tbl(['Datum','Ereignis','Kosten','Beleg'],it.hist.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(h=>[dt(h.date),h.title,h.cost?eu(h.cost):'-',nAtt(it,h.id)]),{columnStyles:{2:{halign:'right'}}})}
-  if(it.maint.length){sec('Regelmäßige Wartung');tbl(['Aufgabe','Intervall','Zuletzt durchgeführt'],it.maint.map(m=>[m.title,'alle '+m.months+' Monate',dt(m.last)]))}
-  if(it.parts.length){sec('Ersatzteile');tbl(['Datum','Ersatzteil','Teilenummer','Menge','Summe','Beleg'],it.parts.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(p=>[dt(p.date),p.name,p.nr||'-',p.qty,eu(p.price*p.qty),nAtt(it,p.id)]),{columnStyles:{3:{halign:'right'},4:{halign:'right'}}})}}
- const G=PH.slice(1);
- if(G.length){doc.addPage();y=M+4;sec('Weitere Fotos');y+=3;let col=0,rowH=0;
-  for(const x of G){const m=await img(x,88,70);if(!m)continue;if(col===0&&y+72>285){doc.addPage();y=M+4}doc.addImage(m.u,'JPEG',M+col*94,y,m.w,m.h);rowH=Math.max(rowH,m.h);col++;if(col===2){col=0;y+=rowH+6;rowH=0}}}
- if(withDocs&&BE.length){doc.addPage();y=M+4;sec('Belege und Rechnungen ('+BE.length+')');y+=4;
-  for(const x of BE){const m=await img(x,182,190);if(!m)continue;if(y+m.h+14>285){doc.addPage();y=M+4}
-   doc.setFont('helvetica','bold');doc.setFontSize(10);doc.setTextColor(20,20,20);doc.text(doc.splitTextToSize('Beleg: '+x.name+'  ('+dt(x.date)+')'+(x.note?' - '+x.note:'')+(x.ref?' - zu: '+refTitle(it,x.ref):''),182)[0],M,y+3);
-   doc.addImage(m.u,'JPEG',M,y+6,m.w,m.h);y+=m.h+14}}
- const N=doc.getNumberOfPages();for(let i=1;i<=N;i++){doc.setPage(i);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(120,120,120);doc.text(doc.splitTextToSize('Verkaufsmappe  |  '+it.name+(it.ct?'  |  '+it.ct:'')+'  |  Seite '+i+' von '+N,182)[0],M,290)}
- const nm=it.name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'')||'objekt';
- return dl('wertbuch-verkaufsmappe-'+nm+'-'+today()+'.pdf',doc.output('arraybuffer'))}
-async function attach(it,FS,ref,kind='beleg',note=''){let n=0;for(const file of FS){try{const s=await shrink(file),id=uid();await putF(id,s.url);(it.files=it.files||[]).push({id,name:file.name,kind,date:today(),note,ref});n++}catch(x){}}if(n){delete it.demo;save()}return n}
-function pend(it,k,id){const fa=$('#fa'),FS=fa&&fa.files?[...fa.files]:[];if(FS.length){msg='Beleg wird gespeichert …';attach(it,FS,{k,id}).then(n=>{msg=n?'Beleg angehängt.':'Das Bild konnte nicht gespeichert werden.';render(false)})}}
-function atts(it,id){const L=(it.files||[]).filter(x=>x.ref&&x.ref.id===id);return L.length?`<div class="thr">${L.map(x=>`<img data-fid="${E(x.id)}" data-a="pv" data-id="${E(x.id)}" alt="Beleg ${E(x.name)}">`).join('')}</div>`:''}
-const attBtn=(k,id)=>`<label class="btn g sm" title="Rechnung oder Foto anhängen">📎<input class="ra" data-k="${k}" data-id="${id}" type="file" accept="image/*" multiple hidden></label>`;
-const refTitle=(it,r)=>{const e=(it[r.k]||[]).find(x=>x.id===r.id);return e?(e.title||e.name||''):''};
-const nAtt=(it,id)=>{const n=(it.files||[]).filter(x=>x.ref&&x.ref.id===id).length;return n?'ja ('+n+')':'-'};
-function recYear(it){return(it.rec||[]).reduce((s,r)=>s+r.amount*(r.per==='Monat'?12:1),0)}
-function fCats(){
- const list=Object.entries(CATS).map(([k,c])=>{const n=S.items.filter(i=>i.cat===k).length,cu=k.startsWith('x')&&!n;return`<div class="row" style="--c:${c.c}"><div style="display:flex;gap:10px;align-items:center"><div class="ic" style="width:38px;height:38px;font-size:19px">${E(c.i)}</div><div><b>${E(c.n)}</b><div class="mu">${n} Objekt${n===1?'':'e'} · ${c.r>0?'Wertverlust '+Math.round(c.r*100)+' % pro Jahr':c.r<0?'Wertsteigerung '+Math.round(-c.r*100)+' % pro Jahr':'Wert bleibt stabil'}</div></div></div><div><button class="btn g sm" data-a="cedit" data-id="${k}">Bearbeiten</button>${cu?` <button class="btn g sm" data-a="cdel" data-id="${k}">Löschen</button>`:''}</div></div>`}).join('');
- const e=ec==='new'?{n:'',c:'#0ea5e9',i:'📦',r:.1,u:null}:ec?CATS[ec]:null;
- const form=e?`<div class="box" style="margin-top:10px"><b>${ec==='new'?'Neue Kategorie':'Kategorie bearbeiten'}</b><div class="fr" style="margin-top:8px"><div><label>Name</label><input id="cn" value="${E(e.n)}" placeholder="z. B. Instrumente, Kunst, Pflanzen"></div><div><label>Symbol</label><input id="ci" value="${E(e.i)}" maxlength="4"></div><div><label>Farbe</label><input id="cc" type="color" value="${E(e.c)}" style="height:40px;padding:3px"></div></div><div class="chips">${ICONS.map(x=>`<button class="chip" type="button" style="--c:var(--bd);padding:4px 8px" data-a="cico" data-v="${x}">${x}</button>`).join('')}</div><div class="fr"><div><label>Vorlage für die Wertentwicklung</label><select id="cp">${opt(PRE,'')}</select></div><div><label>Wertverlust pro Jahr in % (negativ = Wertsteigerung)</label><input id="cr" type="number" step="0.5" min="-20" max="60" value="${Math.round(e.r*1000)/10}"></div><div><label>Nutzung messen in</label><select id="cu">${opt([['','keine Angabe'],['km','Kilometer'],['h','Betriebsstunden']],e.u==='km'?'km':e.u==='Std.'?'h':'')}</select></div></div><p id="cerr" class="mu"></p><button class="btn" data-a="csave">Speichern</button> <button class="btn g" data-a="ccancel">Abbrechen</button></div>`:'';
- return`<div class="top"><button class="btn g" data-a="cback">← Zurück</button><button class="btn" data-a="cnew">+ Neue Kategorie</button></div><h1>Kategorien</h1><p class="mu">Lege eigene Kategorien an, zum Beispiel Instrumente, Kunst oder Pflanzen. Die Wertentwicklung steuert die Schätzung: Gebrauchsgegenstände verlieren Wert, Kunst und Sammlerstücke können stabil bleiben oder steigen.</p><div class="box">${list}</div>${form}`}
-function fCmp(){const R=S.items.map(i=>{const V=val(i).v,F=fc(i),y=Math.max(.25,(new Date(today())-new Date(i.date))/31557600000),cy=(i.price+F-V)/y+recYear(i);return{i,V,F,y,cy,keep:i.price?V/i.price:0}}).sort((a,b)=>a.cy-b.cy),mx=Math.max(...R.map(r=>r.cy),1),best=R.reduce((a,r)=>r.keep>a.keep?r:a,R[0]||{keep:0});
- return`<div class="top"><button class="btn g" data-a="cmpback">← Zurück</button></div><h1>Objekte im Vergleich</h1><p class="mu">Sortiert nach den tatsächlichen Kosten pro Jahr: Wertverlust, Wartung, Ersatzteile und laufende Kosten, geteilt durch die Besitzdauer. Oben steht, was dich am wenigsten kostet.</p>${R.length?`<div class="box tbw"><table class="tb"><thead><tr><th>Objekt</th><th>Besitzdauer</th><th>Werterhalt</th><th>Wert heute</th><th>Wartung und Teile</th><th>Laufend pro Jahr</th><th>Kosten pro Jahr</th></tr></thead><tbody>${R.map(r=>`<tr data-a="go" data-id="${r.i.id}" style="cursor:pointer"><td><b>${E(CATS[r.i.cat].i)} ${E(r.i.name)}</b>${r===best?' <span class="badge b-ok">bester Werterhalt</span>':''}<div style="height:6px;border-radius:99px;background:var(--bd);margin-top:4px"><i style="display:block;height:6px;border-radius:99px;width:${Math.max(2,r.cy/mx*100)}%;background:${CATS[r.i.cat].c}"></i></div></td><td>${r.y.toFixed(1).replace('.',',')} J.</td><td>${Math.round(r.keep*100)} %</td><td>${eur(r.V)}</td><td>${eur(r.F)}</td><td>${eur(recYear(r.i))}</td><td><b>${eur(r.cy)}</b></td></tr>`).join('')}</tbody></table></div>`:'<div class="box empty">Noch keine Objekte.</div>'}`}
-function loadDemo(){const y=n=>{const d=new Date();d.setMonth(d.getMonth()-n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
- const H=(n,t,c=0)=>({id:uid(),date:y(n),title:t,cost:c}),M=(t,mo,n)=>({id:uid(),title:t,months:mo,last:y(n)}),P=(n,name,nr,qty,price)=>({id:uid(),date:y(n),name,nr,qty,price});
- const I=o=>({id:uid(),demo:1,usage:0,uu:'km',notes:'',...o});
- S.items=S.items.filter(i=>!i.demo).concat([
-  I({name:'VW Golf 1.5 TSI',cat:'fahrzeug',date:y(40),price:21500,cond:2,usage:62000,notes:'Kombi, vor gut 3 Jahren gekauft',hist:[H(40,'Angeschafft'),H(14,'Inspektion',380),H(3,'Hauptuntersuchung',130)],maint:[M('Ölwechsel',12,14),M('Reifenwechsel',6,2),M('Hauptuntersuchung',24,3)],parts:[P(14,'Ölfilter','04E115561H',1,14),P(8,'Bremsbeläge vorn','',1,89)]}),
-  I({name:'Minibagger 1,8 t',cat:'maschine',date:y(30),price:18900,cond:2,usage:640,uu:'h',notes:'Mit Hydraulikhammer',hist:[H(30,'Angeschafft'),H(10,'Hydraulikservice',420)],maint:[M('Gelenke schmieren',1,0),M('Hydrauliköl wechseln',12,10),M('Kettenspannung prüfen',3,4)],parts:[P(10,'Hydraulikfilter','HF-2217',2,38),P(6,'Reißzähne Löffel','',4,22.5)]}),
-  I({name:'Gas-Brennwertheizung',cat:'haushalt',date:y(60),price:7800,cond:2,notes:'Wartungsvertrag jährlich',hist:[H(60,'Angeschafft und eingebaut'),H(12,'Jahreswartung',160)],maint:[M('Jahreswartung',12,12),M('Abgasmessung',12,9),M('Wasserdruck prüfen',3,1)],parts:[P(12,'Ausdehnungsgefäß','',1,95)]}),
-  I({name:'Notebook 15 Zoll',cat:'elektronik',date:y(22),price:1349,cond:3,notes:'Arbeitsgerät',hist:[H(22,'Angeschafft'),H(7,'Akku getauscht',89)],maint:[M('Lüfter reinigen',12,7),M('Datensicherung prüfen',6,2)],parts:[P(7,'Ersatzakku','',1,89),P(3,'Netzteil','',1,34.9)]}),
-  I({name:'Akkuschrauber-Set 18 V',cat:'werkzeug',date:y(30),price:279,cond:3,notes:'Mit zwei Akkus',hist:[H(30,'Angeschafft')],maint:[M('Bohrfutter reinigen',12,4),M('Akkus laden und lagern',6,1)],parts:[P(5,'Ersatzakku 4 Ah','',1,69),P(5,'Bit-Set','',1,14.9)]}),
-  I({name:'Akku-Rasenmäher',cat:'garten',date:y(20),price:449,cond:2,hist:[H(20,'Angeschafft')],maint:[M('Messer schärfen',12,5),M('Winterlager vorbereiten',12,10)],parts:[P(5,'Ersatzmesser','',1,19.9)]}),
-  I({name:'Pkw-Anhänger Einachser',cat:'sonstiges',date:y(72),price:3200,cond:3,usage:18000,hist:[H(72,'Angeschafft'),H(12,'Radlager erneuert',210)],maint:[M('Radlager schmieren',12,12),M('Reifen prüfen',6,3)],parts:[P(12,'Radlager-Satz','',1,64)]})
- ])}
-function norm(i){return{id:String(i.id||uid()),name:String(i.name||'Ohne Name'),cat:CATS[i.cat]?i.cat:'sonstiges',uu:i.uu||(CATS[i.cat]&&CATS[i.cat].u==='Std.'?'h':'km'),date:i.date||today(),price:+i.price||0,cond:COND[i.cond]?+i.cond:2,usage:+i.usage||0,notes:String(i.notes||''),files:(i.files||[]).map(x=>({id:String(x.id),name:String(x.name||'Datei'),kind:x.kind==='beleg'?'beleg':'foto',date:x.date||today(),note:String(x.note||''),ref:x.ref&&x.ref.id?{k:x.ref.k==='parts'?'parts':'hist',id:String(x.ref.id)}:undefined})),ask:+i.ask||0,ct:String(i.ct||''),desc:String(i.desc||''),docs:(i.docs||[]).map(d=>({id:d.id||uid(),title:String(d.title||''),until:d.until||today()})),rec:(i.rec||[]).map(r=>({id:r.id||uid(),title:String(r.title||''),amount:+r.amount||0,per:r.per==='Monat'?'Monat':'Jahr'})),hist:(i.hist||[]).map(h=>({id:h.id||uid(),date:h.date||today(),title:String(h.title||''),cost:+h.cost||0})),maint:(i.maint||[]).map(m=>({id:m.id||uid(),title:String(m.title||''),months:Math.max(1,+m.months||12),last:m.last||today()})),parts:(i.parts||[]).map(p=>({id:p.id||uid(),date:p.date||today(),name:String(p.name||''),nr:String(p.nr||''),qty:Math.max(1,+p.qty||1),price:+p.price||0}))}}
-function render(top=true){$('#app').innerHTML=(edit!==null?fForm():cm?fCats():cmp?fCmp():view&&cur()?fDet():fList())+'<div class="ft"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div>'+(pv?`<div class="ov" data-a="closepv" role="button" tabindex="0" aria-label="Schließen"><img data-fid="${E(pv)}" alt="Vorschau"></div>`:'');document.body.classList.toggle('calm',calm);if(top)window.scrollTo(0,0);loadImgs()}
-document.addEventListener('change',e=>{const t=e.target;
- if(t.id==='so'){sort=t.value;render(false)}
- if(t.id==='hz'){hz=+t.value;render(false)}
- if(t.classList&&t.classList.contains('ra')&&t.files&&t.files.length&&cur()){const it=cur(),FS=[...t.files],ref={k:t.dataset.k,id:t.dataset.id};t.value='';msg='Beleg wird gespeichert …';render(false);attach(it,FS,ref).then(n=>{msg=n?n+' Beleg(e) angehängt.':'Das Bild konnte nicht gespeichert werden. Möglich sind nur Bilddateien.';render(false)})}
- if(t.id==='cp'&&t.value!==''){const r=$('#cr');if(r)r.value=t.value}
- if(t.id==='ff'&&t.files&&t.files.length&&cur()){const it=cur(),kind=($('#fk')||{}).value==='beleg'?'beleg':'foto',note=(($('#fn')||{}).value||'').trim(),FS=[...t.files];t.value='';msg='Bilder werden gespeichert …';render(false);(async()=>{let n=0;for(const file of FS){try{const s=await shrink(file),id=uid();await putF(id,s.url);(it.files=it.files||[]).push({id,name:file.name,kind,date:today(),note});n++}catch(x){}}if(n){delete it.demo;save()}msg=n?n+' Datei(en) gespeichert.':'Das Bild konnte nicht gespeichert werden. Möglich sind nur Bilddateien.';render(false)})()}
- if(t.id==='c'){const u=$('#uu');if(u)u.value=CATS[t.value].u==='Std.'?'h':'km'}
- if(t.id==='fi'&&t.files&&t.files[0]){const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o||!Array.isArray(o.items))throw 0;if(o.cats&&typeof o.cats==='object'){S.cats={...(S.cats||{}),...o.cats};applyCats()}const n=o.items.map(norm);if(o.files&&typeof o.files==='object')for(const k in o.files)if(typeof o.files[k]==='string'&&o.files[k].startsWith('data:image/'))putF(k,o.files[k]).catch(()=>{});n.forEach(x=>{const k=S.items.findIndex(y=>y.id===x.id);if(k>=0)S.items[k]=x;else S.items.push(x)});save();msg=n.length+' Objekte aus der Sicherung geladen.'}catch(x){msg='Diese Datei ist keine gültige Sicherung.'}render(false)};r.readAsText(t.files[0])}});
-document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;render(false);const s=$('#q');if(s){s.focus();const n=s.value.length;try{s.setSelectionRange(n,n)}catch(x){}}}});
-document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[role=button]')){e.preventDefault();e.target.click()}});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,k=b.dataset.k,id=b.dataset.id,g=n=>($('#'+n)||{}).value||'';
- if(a==='exp'){(async()=>{const o={items:S.items,cats:S.cats||{},files:{}};for(const i of S.items)for(const fl of (i.files||[])){const u=await getF(fl.id);if(u)o.files[fl.id]=u}return dl('wertbuch-sicherung-'+today()+'.json',JSON.stringify(o))})().then(r=>{if(r==='Datei gespeichert.')try{localStorage.setItem('wertbuch-lastbk',today())}catch(x){}msg=r;render(false)});return}
- else if(a==='csv'){dl('wertbuch-'+today()+'.csv','\ufeff'+toCsv()).then(r=>{msg=r;render(false)});return}
- else if(a==='imp'){$('#fi').click();return}
- else if(a==='invpdf'){msg='PDF wird erstellt …';render(false);makeInv().then(r=>{msg=r==='Datei gespeichert.'?'PDF gespeichert. Öffne die Datei und drucke sie von dort.':r;render(false)}).catch(()=>{msg='Die PDF konnte nicht erstellt werden.';render(false)});return}
- else if(a==='look'){calm=!calm;try{localStorage.setItem('wertbuch-look',calm?'calm':'color')}catch(x){}}
- else if(a==='cats'){cm=true;ec=null}
- else if(a==='cback'){cm=false;ec=null}
- else if(a==='cnew'){ec='new'}
- else if(a==='cedit'){ec=id}
- else if(a==='ccancel'){ec=null}
- else if(a==='cico'){const x=$('#ci');if(x)x.value=b.dataset.v;return}
- else if(a==='csave'){const nm=g('cn').trim();if(!nm){$('#cerr').textContent='Bitte einen Namen eingeben.';return}
-  let r=parseFloat(g('cr'));r=isNaN(r)?10:Math.max(-20,Math.min(60,r));const u=g('cu'),key=ec==='new'?'x'+uid():ec;
-  const o={n:nm,c:/^#[0-9a-f]{6}$/i.test(g('cc'))?g('cc'):'#0ea5e9',i:g('ci').trim()||'📦',r:r/100,u:u==='km'?'km':u==='h'?'Std.':null,ue:u==='km'?15000:u==='h'?400:null};
-  (S.cats=S.cats||{})[key]=o;CATS[key]={...(CATS[key]||{}),...o};ec=null;save()}
- else if(a==='cdel'){if(id.startsWith('x')&&!S.items.some(i=>i.cat===id)){delete CATS[id];if(S.cats)delete S.cats[id];if(filt===id)filt='alle';save()}}
- else if(a==='cmp'){cmp=true}
- else if(a==='cmpback'){cmp=false}
- else if(a==='pv'){pv=id}
- else if(a==='closepv'){pv=null}
- else if(a==='mappe'){const it=cur(),wd=($('#vb')||{}).checked!==false;msg='Verkaufsmappe wird erstellt …';render(false);makeSale(it,wd).then(r=>{msg=r==='Datei gespeichert.'?'Verkaufsmappe gespeichert. Prüfe sie vor dem Weitergeben, denn Belege können persönliche Daten zeigen.':r;render(false)}).catch(()=>{msg='Die Verkaufsmappe konnte nicht erstellt werden.';render(false)});return}
- else if(a==='pdf'){const it=cur();msg='PDF wird erstellt …';render(false);makePdf(it).then(r=>{msg=r==='Datei gespeichert.'?'PDF gespeichert. Öffne die Datei und drucke sie von dort.':r;render(false)}).catch(()=>{msg='Die PDF konnte nicht erstellt werden.';render(false)});return}
- else if(a==='filt')filt=b.dataset.f;
- else if(a==='go'){view=id;cmp=false;tab=b.dataset.t||'hist';arm=false;msg=''}
- else if(a==='back'){view=null;arm=false}
- else if(a==='new')edit='new';
- else if(a==='edit')edit=view;
- else if(a==='cancel')edit=null;
- else if(a==='tab'){tab=b.dataset.t}
- else if(a==='arm')arm=true;
- else if(a==='del'){(cur().files||[]).forEach(x=>delF(x.id));S.items=S.items.filter(i=>i.id!==view);view=null;arm=false;save()}
- else if(a==='saveitem'){const n=g('n').trim(),p=parseFloat(g('p'));if(!n||isNaN(p)||!g('d')){$('#err').textContent='Bitte Name, Datum und Preis ausfüllen.';return}
-  const v={name:n,cat:g('c'),date:g('d'),price:p,cond:+g('z'),usage:parseFloat(g('u'))||0,uu:g('uu')||'km',notes:g('t').trim(),ask:parseFloat(g('ask'))||0,ct:g('ct').trim(),desc:g('ds').trim()};
-  if(edit==='new'){const it={id:uid(),...v,hist:[{id:uid(),date:v.date,title:'Angeschafft',cost:0}],maint:[],parts:[]};S.items.push(it);view=it.id;tab='maint'}else{const o=S.items.find(x=>x.id===edit);Object.assign(o,v);delete o.demo}
-  edit=null;save()}
- else if(a==='add'){const it=cur();delete it.demo;
-  if(k==='hist'){if(!g('f2').trim())return;const e={id:uid(),date:g('f1')||today(),title:g('f2').trim(),cost:parseFloat(g('f3'))||0};it.hist.push(e);pend(it,'hist',e.id)}
-  if(k==='maint'){if(!g('f1').trim())return;it.maint.push({id:uid(),title:g('f1').trim(),months:Math.max(1,parseInt(g('f2'))||12),last:g('f3')||today()})}
-  if(k==='parts'){if(!g('f2').trim())return;const e={id:uid(),date:g('f1')||today(),name:g('f2').trim(),nr:g('f3').trim(),qty:Math.max(1,parseInt(g('f4'))||1),price:parseFloat(g('f5'))||0};it.parts.push(e);pend(it,'parts',e.id)}
-  if(k==='docs'){if(!g('d1').trim()||!g('d2'))return;(it.docs=it.docs||[]).push({id:uid(),title:g('d1').trim(),until:g('d2')})}
-  if(k==='rec'){if(!g('r1').trim())return;(it.rec=it.rec||[]).push({id:uid(),title:g('r1').trim(),amount:parseFloat(g('r2'))||0,per:g('r3')==='Monat'?'Monat':'Jahr'})}
-  save()}
- else if(a==='rm'){const it=cur();it[k]=(it[k]||[]).filter(x=>x.id!==id);if(k==='files')delF(id);else if(it.files){it.files.filter(x=>x.ref&&x.ref.id===id).forEach(x=>delF(x.id));it.files=it.files.filter(x=>!(x.ref&&x.ref.id===id))}save()}
- else if(a==='done'){const it=cur(),m=it.maint.find(x=>x.id===id);m.last=today();delete it.demo;const e={id:uid(),date:today(),title:'Wartung: '+m.title,cost:parseFloat(g('dc'+id))||0};it.hist.push(e);save();const da=$('#da'+id),FS=da&&da.files?[...da.files]:[];if(FS.length){msg='Beleg wird gespeichert …';attach(it,FS,{k:'hist',id:e.id}).then(n=>{msg=n?'Beleg angehängt.':'Das Bild konnte nicht gespeichert werden.';render(false)})}}
- else if(a==='demo'){loadDemo();save()}
- else if(a==='nodemo'){S.items=S.items.filter(i=>!i.demo);save()}
- render(['go','back','new','edit','cancel','saveitem','del','cats','cback','cnew','cedit','ccancel','csave','cmp','cmpback'].includes(a))});
-try{if(localStorage.getItem(KEY)===null){loadDemo();save()}}catch(e){}
-render();
-try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
-</script></body></html>
+:root{--bg:#f4f5fa;--cd:#fff;--tx:#12141c;--mu:#586075;--bd:#dfe2ee;--ac:#e0a81c;--dk:#0f172a}
+@media(prefers-color-scheme:dark){:root{--bg:#0d0f16;--cd:#171a25;--tx:#eef0f7;--mu:#9ba3b8;--bd:#2b3041}}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:960px;margin:0 auto;padding:0 18px}
+header.h{background:var(--dk);color:#fff;padding:44px 0 56px}
+.hd{display:flex;gap:36px;align-items:center;flex-wrap:wrap}
+.hd>div{flex:1 1 340px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px;margin-bottom:22px}
+.logo img{width:44px;height:44px;border-radius:11px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.1;margin:0 0 14px;letter-spacing:-1px}
+h1 em{font-style:normal;color:var(--ac)}
+.lead{font-size:18px;color:#cbd5e1;margin:0 0 24px}
+.btn{display:inline-block;border:0;border-radius:12px;padding:13px 22px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.b1{background:var(--ac);color:#1c1300}.b2{background:transparent;color:#fff;border:2px solid #64748b;margin-left:8px}
+.shot{flex:0 1 250px;display:flex;justify-content:center}
+.shot img{width:100%;max-width:250px;border-radius:22px;border:6px solid #1e293b;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+section{padding:40px 0}
+h2{font-size:28px;margin:0 0 18px;letter-spacing:-.5px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.c{background:var(--cd);border:1px solid var(--bd);border-radius:16px;padding:18px}
+.c h3{margin:0 0 6px;font-size:17px}.c p{margin:0;color:var(--mu);font-size:15px}
+.ic{font-size:26px;margin-bottom:6px}
+.shots{display:flex;gap:16px;overflow-x:auto;padding:4px 2px 14px}
+.shots img{height:440px;border-radius:18px;border:1px solid var(--bd);flex:none}
+details.c{margin-bottom:10px}summary{cursor:pointer;font-weight:700}
+ol{margin:10px 0 0;padding-left:20px}li{margin:4px 0}
+.priv{background:var(--dk);color:#e2e8f0;border-radius:18px;padding:24px}.priv h2{color:#fff}
+footer{padding:30px 0 40px;text-align:center;color:var(--mu);font-size:14px}footer a{color:var(--mu);margin:0 8px}
+a:focus-visible,summary:focus-visible{outline:3px solid #f59e0b;outline-offset:3px}
+@media(max-width:600px){.b2{margin:10px 0 0}.shots img{height:360px}}
+</style></head><body>
+<header class="h"><div class="w"><div class="logo"><img src="app/icon-192.png" alt=""><span>Wertbuch</span></div>
+<div class="hd"><div>
+<h1>Behalte den <em>Wert</em> deiner Dinge im Blick.</h1>
+<p class="lead">Dokumentiere Historie, Wartung, Ersatzteile und Belege von Fahrzeugen, Maschinen, Geräten, Instrumenten und mehr. Das Wertbuch zeigt, wo deine Sachen heute und in fünf Jahren stehen, und erstellt per Knopfdruck eine Verkaufsmappe als PDF.</p>
+<a class="btn b1" href="app/">Wertbuch öffnen</a><a class="btn b2" href="#installieren">Als App installieren</a>
+</div><div class="shot"><img src="vorschau-liste.jpg" alt="Übersicht der Objekte im Wertbuch"></div></div></div></header>
+<main class="w">
+<section><h2>Was das Wertbuch kann</h2><div class="g">
+<div class="c"><div class="ic">📜</div><h3>Alles an einem Ort</h3><p>Historie, Wartungsintervalle, Ersatzteile mit Teilenummer und Kosten, Fristen wie TÜV oder Garantie.</p></div>
+<div class="c"><div class="ic">📎</div><h3>Belege am Kostenpunkt</h3><p>Rechnungen und Fotos direkt an Reparatur oder Ersatzteil hängen und später mitdrucken.</p></div>
+<div class="c"><div class="ic">💶</div><h3>Wert heute und morgen</h3><p>Geschätzter Marktwert aus Alter, Zustand, Pflege und Nutzung, dazu die Entwicklung mit und ohne Pflege.</p></div>
+<div class="c"><div class="ic">📄</div><h3>Verkaufsmappe per Knopfdruck</h3><p>Fertiges PDF mit Fotos, Daten, Pflegenachweis und auf Wunsch Belegen.</p></div>
+<div class="c"><div class="ic">🎸</div><h3>Eigene Kategorien</h3><p>Fahrzeuge, Werkzeug, Instrumente, Kunst, Pflanzen: lege an, was du besitzt, mit eigener Wertentwicklung.</p></div>
+<div class="c"><div class="ic">📊</div><h3>Objekte vergleichen</h3><p>Sieh, was dich pro Jahr wirklich kostet und welches Objekt seinen Wert am besten hält.</p></div></div></section>
+<section><h2>So sieht es aus</h2><div class="shots"><img src="vorschau-liste.jpg" alt="Objektliste mit Wertentwicklung" loading="lazy"><img src="vorschau-wert.jpg" alt="Wertschätzung eines Objekts" loading="lazy"><img src="vorschau-vergleich.jpg" alt="Vergleich der Kosten pro Jahr" loading="lazy"></div></section>
+<section><div class="priv"><h2>Deine Daten bleiben bei dir</h2><p>Kein Konto, keine Anmeldung, keine Werbung. Alle Eingaben, Fotos und Belege liegen ausschließlich auf deinem eigenen Gerät und werden nirgendwohin gesendet. Dafür gibt es keinen automatischen Abgleich zwischen Geräten: Mit der Sicherungsdatei nimmst du deine Daten mit, zum Beispiel vom Handy auf den PC.</p></div></section>
+<section id="installieren"><h2>Als App installieren</h2>
+<p style="color:var(--mu)">Öffne das Wertbuch zuerst mit dem Knopf oben. Im geöffneten Wertbuch erscheint unten ein Knopf „App installieren“, sobald dein Gerät das erlaubt. Sonst so:</p>
+<details class="c"><summary>Android (Chrome)</summary><ol><li>Wertbuch öffnen.</li><li>Menü (drei Punkte) antippen.</li><li>„App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen.</li></ol></details>
+<details class="c"><summary>iPhone und iPad (Safari)</summary><ol><li>Diese Seite in Safari öffnen, nicht in Chrome.</li><li>Wertbuch öffnen und das Teilen-Symbol antippen.</li><li>„Zum Home-Bildschirm“ und „Hinzufügen“ wählen.</li><li>Wichtig: Die App auf dem Home-Bildschirm hat einen eigenen Speicher, getrennt von Safari. Trage deine Daten erst dort ein.</li></ol></details>
+<details class="c"><summary>Windows und Mac (Chrome oder Edge)</summary><ol><li>Wertbuch öffnen.</li><li>In der Adresszeile auf das Installieren-Symbol klicken, oder Menü, „Speichern und teilen“, „Als App installieren“.</li></ol></details>
+</section></main>
+<footer><div class="w"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><p>Die Wertschätzung ist eine Orientierung und kein Gutachten.</p></div></footer>
+</body></html>
